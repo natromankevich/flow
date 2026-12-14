@@ -162,7 +162,7 @@ dialog[open] { animation: rise .22s ease both; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field > label, .lbl { font-weight: 600; font-size: 14px; }
 .help { color: var(--ink-3); font-size: 13px; }
-input[type=text], input[type=date], input[type=time], input[type=number], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); min-height: 42px; }
+input[type=text], input[type=email], input[type=password], input[type=date], input[type=time], input[type=number], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); min-height: 42px; }
 textarea { resize: vertical; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -240,3 +240,18 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--ink-2); display: flex; fl
 .file-input { display: block; width: 100%; padding: 10px; border: 1px dashed var(--line-2); border-radius: 10px; background: var(--surface-2); }
 .narrow-tools { display: none; }
 @media (max-width: 860px) { .narrow-tools { display: flex; gap: 8px; padding: 0 16px 96px; } #view { padding-bottom: 20px; } }
+
+/* login */
+.login { min-height: 100%; display: grid; place-items: center; padding: 32px 16px; }
+.login-card { width: min(420px, 100%); padding: 28px 28px 22px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 18px; }
+.login-card h1 { font: 700 24px/1.15 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.login-brand { padding: 0; font-size: 18px; color: var(--ink-2); }
+.login form { display: flex; flex-direction: column; gap: 14px; }
+.login-pw { display: flex; gap: 8px; align-items: center; }
+.login-pw input { flex: 1; min-width: 0; }
+.login-pw .btn { flex: none; height: 42px; }
+.login-submit { width: 100%; }
+.login-submit:disabled { opacity: .7; cursor: progress; }
+.login-status { color: var(--ink-2); }
+.login-status:empty { margin-top: -14px; }
+.login-back { align-self: center; color: var(--ink-3); }

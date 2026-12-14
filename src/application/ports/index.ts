@@ -19,6 +19,25 @@ export interface SyncGateway {
   push(state: PlannerState): Promise<void>;
 }
 
+/** What a person types into the sign-in form. Never persisted by the app. */
+export interface SignInCredentials {
+  readonly email: string;
+  readonly password: string;
+}
+
+/** The outcome a sign-in service reports. `not-connected` means no real service is plugged in yet. */
+export type SignInResult = { readonly status: 'signed-in' } | { readonly status: 'not-connected' };
+
+/**
+ * Checks an email and password with a sign-in service. The default implementation is a
+ * placeholder that never contacts anything. A real service (Supabase, Firebase, your own API)
+ * only has to implement `signIn`, and should reject with an Error whose message is safe to show.
+ */
+export interface SignInGateway {
+  readonly name: string;
+  signIn(credentials: SignInCredentials): Promise<SignInResult>;
+}
+
 export interface Clock {
   today(): LocalDate;
   nowMs(): number;

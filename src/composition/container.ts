@@ -1,10 +1,11 @@
+import { PlaceholderSignInGateway } from '@/adapters/auth/PlaceholderSignInGateway';
 import { IcsCalendarFormatter } from '@/adapters/calendar/IcsCalendarFormatter';
 import { JsonPlannerCodec } from '@/adapters/storage/JsonPlannerCodec';
 import { LocalStoragePlannerRepository, type KeyValueStore } from '@/adapters/storage/LocalStoragePlannerRepository';
 import { NoopSyncGateway } from '@/adapters/sync/NoopSyncGateway';
 import { RandomIdGenerator, SystemClock } from '@/adapters/system/SystemClock';
 import { PlannerWorkspace } from '@/application/PlannerWorkspace';
-import { type SyncGateway } from '@/application/ports';
+import { type SignInGateway, type SyncGateway } from '@/application/ports';
 import { ExportSingleBlock, ExportWeeklyBlocks } from '@/application/useCases/calendarUseCases';
 import { ClearExamples, DeleteInitiative, SaveInitiative, SetArchived, SetMilestoneDone, SnoozeReminder } from '@/application/useCases/initiativeUseCases';
 import { DeleteSession, LogSession, RememberCheckIn } from '@/application/useCases/sessionUseCases';
@@ -50,3 +51,11 @@ export function createContainer({ store, syncGateway = new NoopSyncGateway() }: 
 }
 
 export type Container = ReturnType<typeof createContainer>;
+
+/**
+ * The sign-in gateway for the login page. Kept apart from `createContainer` so the login page
+ * never loads the planner workspace. Swap the placeholder for a real gateway here.
+ */
+export function createSignInGateway(): SignInGateway {
+  return new PlaceholderSignInGateway();
+}
